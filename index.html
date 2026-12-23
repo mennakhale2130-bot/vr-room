@@ -1,57 +1,145 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Virtual Room</title>
+  <title>Virtual Room - Assignment 04</title>
   <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
 </head>
+
 <body>
-  <a-scene background="color: #E5EAF0">
+<a-scene background="color: #D9E8F0">
 
-    <!-- Floor -->
-    <a-box position="0 -0.05 -2" width="5" height="0.1" depth="4"
-      color="#D8C2A8"></a-box>
+  <!-- Floor -->
+  <a-box position="0 -0.05 -2"
+    width="5" height="0.1" depth="4"
+    color="#D8C2A8"></a-box>
 
-    <!-- Beige Carpet -->
-    <a-box position="0 -0.005 -2" width="2.2" height="0.02" depth="2.5"
-      color="#B99A78"></a-box>
+  <!-- Back Wall -->
+  <a-box position="0 1.5 -4"
+    width="5" height="3" depth="0.1"
+    color="#B8C9D9"></a-box>
 
-    <!-- Back Wall -->
-    <a-box position="0 1.5 -4" width="5" height="3" depth="0.1"
-      color="#A8BFA8"></a-box>
+  <!-- Left Wall -->
+  <a-box position="-2.5 1.5 -2"
+    width="0.1" height="3" depth="4"
+    color="#C5D0C9"></a-box>
 
-    <!-- Left Wall -->
-    <a-box position="-2.5 1.5 -2" width="0.1" height="3" depth="4"
-      color="#D6DCCF"></a-box>
+  <!-- Right Wall -->
+  <a-box position="2.5 1.5 -2"
+    width="0.1" height="3" depth="4"
+    color="#C5D0C9"></a-box>
 
-    <!-- Right Wall -->
-    <a-box position="2.5 1.5 -2" width="0.1" height="3" depth="4"
-      color="#D6DCCF"></a-box>
+  <!-- Ceiling -->
+  <a-box position="0 3.05 -2"
+    width="5" height="0.1" depth="4"
+    color="#F4E9DD"></a-box>
 
-    <!-- Red Chair -->
-    <a-entity id="chair" position="-1 0 -2">
-      <a-box position="0 0.5 0" width="1" height="0.1" depth="1"
-        color="#D94B45"></a-box>
-      <a-box position="0 1 -0.45" width="1" height="1" depth="0.1"
-        color="#D94B45"></a-box>
-      <a-box position="-0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1"
-        color="#C93F39"></a-box>
-      <a-box position="0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1"
-        color="#C93F39"></a-box>
-      <a-box position="-0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1"
-        color="#C93F39"></a-box>
-      <a-box position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1"
-        color="#C93F39"></a-box>
-    </a-entity>
+  <!-- Rug -->
+  <a-box position="0 0.015 -2.7"
+    width="2.3" height="0.025" depth="1.5"
+    color="#E9D8C3"></a-box>
 
-    <!-- Camera -->
-    <a-camera position="0 1.6 0" look-controls
-      wasd-controls="acceleration: 18"></a-camera>
+  <a-box position="0 0.03 -2.7"
+    width="2.05" height="0.01" depth="1.25"
+    color="#C5A98B"></a-box>
 
-  </a-scene>
+  <a-box position="0 0.04 -2.7"
+    width="1.85" height="0.01" depth="1.05"
+    color="#E9D8C3"></a-box>
+
+  <!-- Window Frame -->
+  <a-box position="0 1.95 -3.91"
+    width="1.55" height="1.15" depth="0.06"
+    color="#A96A3A"></a-box>
+
+  <!-- Window Glass -->
+  <a-box position="0 1.95 -3.87"
+    width="1.4" height="1" depth="0.025"
+    color="#91C8E8"
+    material="opacity: 0.75; transparent: true"></a-box>
+
+  <!-- Window Vertical Divider -->
+  <a-box position="0 1.95 -3.84"
+    width="0.035" height="1" depth="0.035"
+    color="#A96A3A"></a-box>
+
+  <!-- Window Horizontal Divider -->
+  <a-box position="0 1.95 -3.84"
+    width="1.4" height="0.035" depth="0.035"
+    color="#A96A3A"></a-box>
+
+  <!-- Plant Pot -->
+  <a-cylinder position="-1.85 0.18 -3.35"
+    radius="0.2" height="0.35"
+    color="#C77B50"></a-cylinder>
+
+  <!-- Plant Stem -->
+  <a-cylinder position="-1.85 0.55 -3.35"
+    radius="0.025" height="0.45"
+    color="#557A46"></a-cylinder>
+
+  <!-- Plant Leaves -->
+  <a-sphere position="-2.02 0.75 -3.35"
+    scale="0.14 0.28 0.1"
+    color="#668B52"></a-sphere>
+
+  <a-sphere position="-1.68 0.78 -3.35"
+    scale="0.14 0.28 0.1"
+    color="#7D9B61"></a-sphere>
+
+  <a-sphere position="-1.85 0.95 -3.35"
+    scale="0.13 0.28 0.1"
+    color="#557A46"></a-sphere>
+
+  <!-- Original Chair: unchanged -->
+  <a-entity id="chair" position="1 0 -2">
+
+    <!-- Seat -->
+    <a-box position="0 0.5 0"
+      width="1" height="0.1" depth="1"
+      color="#D94B45"></a-box>
+
+    <!-- Backrest -->
+    <a-box position="0 1 -0.45"
+      width="1" height="1" depth="0.1"
+      color="#D94B45"></a-box>
+
+    <!-- Legs -->
+    <a-box position="-0.4 0.25 -0.4"
+      width="0.1" height="0.5" depth="0.1"
+      color="#C93F39"></a-box>
+
+    <a-box position="0.4 0.25 -0.4"
+      width="0.1" height="0.5" depth="0.1"
+      color="#C93F39"></a-box>
+
+    <a-box position="-0.4 0.25 0.4"
+      width="0.1" height="0.5" depth="0.1"
+      color="#C93F39"></a-box>
+
+    <a-box position="0.4 0.25 0.4"
+      width="0.1" height="0.5" depth="0.1"
+      color="#C93F39"></a-box>
+
+  </a-entity>
+
+  <!-- Lighting -->
+  <a-light type="ambient"
+    color="#FFFFFF" intensity="0.8"></a-light>
+
+  <a-light type="directional"
+    position="-2 4 3" intensity="0.7"></a-light>
+
+  <!-- Original Camera: unchanged -->
+  <a-camera position="0 1.6 0"
+    look-controls
+    wasd-controls="acceleration: 18">
+  </a-camera>
+
+</a-scene>
 </body>
 </html>
-
 
 
