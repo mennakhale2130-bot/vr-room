@@ -1,0 +1,1 @@
+Alternative 01 - Modern Minimal Bedroom. Includes accent chair, round coffee table, potted plant, interactive lighting and A-Frame VR mode.
