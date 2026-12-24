@@ -1,85 +1,266 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assignment 05 - Alternative 01</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive VR Bedroom | Assignment 05</title>
 <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
 <style>
-body{margin:0;font-family:Arial}#panel{position:fixed;z-index:5;top:12px;left:12px;background:#f8f4edee;color:#27343a;padding:14px;border-radius:12px;width:235px;box-shadow:0 5px 20px #0003}
-button{border:0;border-radius:7px;padding:9px;margin:3px;background:#a96a3a;color:white;font-weight:bold}
-#hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:5;background:#17232bcc;color:white;padding:8px 12px;border-radius:20px;font-size:11px;white-space:nowrap}
+  *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#172b39}
+  #panel{position:fixed;z-index:9999;top:12px;left:12px;max-width:min(390px,calc(100vw - 24px));
+    color:#f8f3e9;background:rgba(23,43,57,.94);padding:13px;border-radius:13px;
+    box-shadow:0 8px 26px #0004}
+  #panel h2{font-size:15px;letter-spacing:1px;margin:0 0 8px}
+  #panel p{font-size:11px;line-height:1.4;margin:7px 0;color:#d9e1dc}
+  .group{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+  button{border:0;border-radius:7px;padding:8px 10px;font-size:11px;font-weight:600;cursor:pointer;background:#e9dfcd;color:#243642}
+  button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  button.primary{background:#b77c58;color:#fff}
+  button.vr{background:#7d9b83;color:#fff}
+  #status{font-size:11px;color:#f1d69c;display:block;margin-top:7px;min-height:14px}
+  #designControls{display:block}
+  @media(max-width:600px){#panel{max-width:calc(100vw - 18px);top:8px;left:8px;padding:9px}.group{gap:4px}button{padding:7px 8px;font-size:10px}}
 </style>
 </head>
 <body>
-<div id="panel"><b>ALTERNATIVE 01 · MODERN MINIMAL</b><p>Beige · Natural oak · Soft daylight</p>
-<button onclick="light()">Main light</button><button onclick="lamp()">Table lamp</button><button onclick="day()">Day / Night</button>
-<div id="status">Daylight · Main light ON · Lamp ON</div></div>
-<div id="hint">Drag to look · WASD to move · Enter VR for headset mode</div>
-<a-scene background="color:#b9d9e8" renderer="colorManagement:true" vr-mode-ui="enabled:true">
-<!-- room shell -->
-<a-plane rotation="-90 0 0" width="8" height="8" material="color:#d8c2a8"></a-plane>
-<a-box position="0 2 -4" width="8" height="4" depth=".12" material="color:#b8c9d9"></a-box>
-<a-box position="-4 2 0" width=".12" height="4" depth="8" material="color:#c5d0c9"></a-box>
-<a-box position="4 2 0" width=".12" height="4" depth="8" material="color:#c5d0c9"></a-box>
-<a-box position="0 4 0" width="8" height=".12" depth="8" material="color:#f4e9dd"></a-box>
-<!-- window -->
-<a-entity position="-1.9 2.45 -3.91">
-<a-box width="2.25" height="1.65" depth=".1" material="color:#a96a3a"></a-box>
-<a-box position="0 0 .06" width="2.05" height="1.45" depth=".025" material="color:#91c8e8;opacity:.82;transparent:true"></a-box>
-<a-box position="0 0 .09" width=".055" height="1.48" depth=".04" material="color:#f1e4d4"></a-box>
-<a-box position="0 0 .09" width="2.08" height=".055" depth=".04" material="color:#f1e4d4"></a-box></a-entity>
-<a-sky color="#a9d7ee"></a-sky>
-<!-- bed -->
-<a-entity position="0 0 -1.35">
-<a-box position="0 .28 0" width="2.45" height=".48" depth="3.05" material="color:#a96a3a"></a-box>
-<a-box position="0 .57 0" width="2.38" height=".22" depth="2.98" material="color:#f4eee5"></a-box>
-<a-box position="0 .72 .48" width="2.34" height=".12" depth="1.95" material="color:#d8c7b5"></a-box>
-<a-box position="-.58 .78 -1.05" width=".88" height=".18" depth=".55" material="color:#fffaf2"></a-box>
-<a-box position=".58 .78 -1.05" width=".88" height=".18" depth=".55" material="color:#fffaf2"></a-box>
-<a-box position="0 1.12 -1.58" width="2.55" height="1.05" depth=".16" material="color:#b8c9d9"></a-box></a-entity>
-<!-- bedside table -->
-<a-entity position="-1.72 0 -1.55"><a-box position="0 .36 0" width=".62" height=".68" depth=".58" material="color:#a96a3a"></a-box>
-<a-box position="0 .73 0" width=".68" height=".07" depth=".64" material="color:#c18a5a"></a-box>
-<a-cylinder position="0 .91 0" radius=".1" height=".28" material="color:#d7c4a9"></a-cylinder>
-<a-cone position="0 1.13 0" radius-bottom=".22" radius-top=".12" height=".28" material="color:#f4e9dd"></a-cone></a-entity>
-<!-- rug -->
-<a-box position="0 .035 .8" width="3.5" height=".05" depth="2.5" material="color:#cbb69e"></a-box>
-<a-box position="0 .064 .8" width="3.18" height=".012" depth="2.18" material="color:#e8dfd2"></a-box>
-<!-- accent chair -->
-<a-entity position="2.55 0 .85" rotation="0 -18 0">
-<a-box position="0 .48 0" width="1.05" height=".18" depth=".92" material="color:#a8322b"></a-box>
-<a-box position="0 .98 -.36" width="1.05" height="1.05" depth=".18" material="color:#a8322b"></a-box>
-<a-box position="-.43 .25 0" width=".12" height=".5" depth=".78" material="color:#7c2925"></a-box>
-<a-box position=".43 .25 0" width=".12" height=".5" depth=".78" material="color:#7c2925"></a-box>
-<a-cylinder position="-.36 .12 -.3" radius=".055" height=".24" material="color:#6b5140"></a-cylinder><a-cylinder position=".36 .12 -.3" radius=".055" height=".24" material="color:#6b5140"></a-cylinder>
-<a-cylinder position="-.36 .12 .3" radius=".055" height=".24" material="color:#6b5140"></a-cylinder><a-cylinder position=".36 .12 .3" radius=".055" height=".24" material="color:#6b5140"></a-cylinder></a-entity>
-<!-- round coffee table -->
-<a-entity position="2.45 0 0">
-<a-cylinder position="0 .48 0" radius=".48" height=".1" material="color:#a96a3a"></a-cylinder>
-<a-cylinder position="0 .25 0" radius=".07" height=".42" material="color:#8b5734"></a-cylinder>
-<a-cylinder position="0 .055 0" radius=".34" height=".08" material="color:#8b5734"></a-cylinder>
-<a-cylinder position="0 .545 0" radius=".32" height=".012" material="color:#e8d5bf"></a-cylinder></a-entity>
-<!-- potted plant -->
-<a-entity position="3.25 0 -2.55">
-<a-cylinder position="0 .25 0" radius=".28" height=".5" material="color:#c77b50"></a-cylinder>
-<a-cylinder position="0 .85 0" radius=".035" height=".8" material="color:#527a4e"></a-cylinder>
-<a-sphere position="-.24 1.05 0" scale=".34 .12 .16" rotation="0 0 28" material="color:#648b58"></a-sphere>
-<a-sphere position=".23 1.25 .02" scale=".34 .12 .16" rotation="0 0 -28" material="color:#739b63"></a-sphere>
-<a-sphere position="-.16 1.48 0" scale=".32 .12 .15" rotation="0 0 20" material="color:#527a4e"></a-sphere>
-<a-sphere position=".16 1.68 0" scale=".34 .12 .16" rotation="0 0 -25" material="color:#739b63"></a-sphere>
-<a-sphere position="0 1.88 0" scale=".3 .12 .15" material="color:#648b58"></a-sphere></a-entity>
-<!-- lights -->
-<a-entity id="ambient" light="type:ambient;intensity:.72"></a-entity>
-<a-entity id="main" position="-2 3.7 1" light="type:directional;intensity:.85"></a-entity>
-<a-entity id="lampLight" position="-1.72 1.2 -1.55" light="type:point;intensity:.35;distance:4;color:#ffd99a"></a-entity>
-<a-entity position="0 1.65 5.8"><a-camera look-controls wasd-controls="acceleration:25"><a-cursor color="#a96a3a" fuse="false"></a-cursor></a-camera></a-entity>
+<div id="panel">
+  <h2>INTERACTIVE VR BEDROOM · A05</h2>
+  <p>Choose a chair, wall finish and layout. The two alternatives are different combinations of these settings.</p>
+  <div id="designControls">
+    <div class="group">
+      <button onclick="setChair('#B94436')">Red Chair</button>
+      <button onclick="setChair('#286C91')">Blue Chair</button>
+      <button onclick="setLayout('A')">Layout A</button>
+      <button onclick="setLayout('B')">Layout B</button>
+    </div>
+    <div class="group">
+      <button onclick="setWall('#E8DCC8')">Beige Wall</button>
+      <button onclick="setWall('#A8BBA2')">Green Wall</button>
+      <button onclick="setHeadboard('#A8BBA2')">Sage Headboard</button>
+      <button onclick="setHeadboard('#8EA2B3')">Blue Headboard</button>
+      <button onclick="changeWholeRoom()">Change Whole Room</button>
+      <button onclick="toggleLamp()">Toggle Lamp</button>
+      <button onclick="resetRoom()">Reset</button>
+    </div>
+  </div>
+  <div class="group">
+    <button id="enter" class="vr">Enter VR</button>
+    <button id="recenter" hidden>Recenter</button>
+    <button id="exit" hidden>Exit VR</button>
+  </div>
+  <p>Desktop: drag to look · WASD to move. Phone: open this HTTPS page, hold horizontally, then Enter VR.</p>
+  <span id="status">Normal view · Alternative A: Red + Beige</span>
+</div>
+
+<a-scene vr-mode-ui="enabled:false" background="color:#dce7e7"
+ renderer="colorManagement:true; physicallyCorrectLights:true">
+  <!-- Floor and room shell -->
+  <a-box id="roomFloor" position="0 -0.08 -2" width="6" height=".16" depth="6" color="#c9ad8d"></a-box>
+  <a-box id="backWall" position="0 1.55 -5" width="6" height="3.1" depth=".12" color="#E8DCC8"></a-box>
+  <a-box id="leftWall" position="-3 1.55 -2" width=".12" height="3.1" depth="6" color="#cbd8d1"></a-box>
+  <a-box id="rightWall" position="3 1.55 -2" width=".12" height="3.1" depth="6" color="#cbd8d1"></a-box>
+  <a-box id="ceiling" position="0 3.12 -2" width="6" height=".12" depth="6" color="#f3eee5"></a-box>
+
+  <!-- Window, frame and daylight -->
+  <a-box position="1.75 2.0 -4.91" width="1.65" height="1.55" depth=".035" color="#6d898b"></a-box>
+  <a-box position="1.75 2.0 -4.87" width="1.48" height="1.38" depth=".025" color="#b9d7db"></a-box>
+  <a-box position="1.75 2.0 -4.83" width=".035" height="1.4" depth=".03" color="#f4eee2"></a-box>
+  <a-box position="1.75 2.0 -4.82" width="1.5" height=".035" depth=".03" color="#f4eee2"></a-box>
+  <a-box position="1.75 2.82 -4.82" width="1.75" height=".08" depth=".12" color="#9b7959"></a-box>
+
+  <!-- Wall art -->
+  <a-box position="-1.65 2.1 -4.91" width=".9" height="1.05" depth=".06" color="#9a795c"></a-box>
+  <a-box position="-1.65 2.1 -4.87" width=".78" height=".93" depth=".025" color="#f1e8d8"></a-box>
+  <a-circle position="-1.65 2.18 -4.84" radius=".25" color="#b77c58"></a-circle>
+  <a-circle position="-1.48 1.98 -4.82" radius=".15" color="#8fa58d"></a-circle>
+
+  <!-- Rug -->
+  <a-box id="rug" position="0 .015 -1.8" width="3.5" height=".025" depth="3.3" color="#e9dfcf"></a-box>
+  <a-box id="rugInner" position="0 .032 -1.8" width="3.25" height=".012" depth="3.05" color="#d4c5ae"></a-box>
+
+  <!-- Bed unit -->
+  <a-entity id="bed" position="0 0 0">
+    <a-box id="bedBase" position="0 .28 -3.55" width="2.25" height=".42" depth="2.25" color="#8f6a4e"></a-box>
+    <a-box position="0 .53 -3.55" width="2.18" height=".18" depth="2.18" color="#f4eee3"></a-box>
+    <a-box id="headboard" position="0 .92 -4.63" width="2.3" height="1.0" depth=".16" color="#a8bba2"></a-box>
+    <a-box position="0 .66 -2.85" width="2.12" height=".12" depth=".65" color="#d5c4ad"></a-box>
+    <a-box position="-.57 .72 -4.02" width=".72" height=".18" depth=".42" color="#fffaf0"></a-box>
+    <a-box position=".57 .72 -4.02" width=".72" height=".18" depth=".42" color="#fffaf0"></a-box>
+    <a-box id="bedThrow" position="0 .69 -3.36" width="2.08" height=".07" depth=".5" color="#c18b69"></a-box>
+  </a-entity>
+
+  <!-- Interactive chair entity: required ID -->
+  <a-entity id="chair" position="-1.35 0 -1.15" rotation="0 18 0">
+    <a-box class="chairColor" position="0 .55 0" width="1.05" height=".14" depth=".95" color="#B94436"></a-box>
+    <a-box class="chairColor" position="0 1.08 -.4" width="1.05" height="1.0" depth=".13" color="#B94436"></a-box>
+    <a-box position="-.43 .27 -.37" width=".09" height=".54" depth=".09" color="#654b38"></a-box>
+    <a-box position=".43 .27 -.37" width=".09" height=".54" depth=".09" color="#654b38"></a-box>
+    <a-box position="-.43 .27 .37" width=".09" height=".54" depth=".09" color="#654b38"></a-box>
+    <a-box position=".43 .27 .37" width=".09" height=".54" depth=".09" color="#654b38"></a-box>
+  </a-entity>
+
+  <!-- Side table -->
+  <a-entity id="sideTable" position="1.55 0 -3.65">
+    <a-cylinder id="tableTop" position="0 .62 0" radius=".38" height=".12" color="#a87952"></a-cylinder>
+    <a-cylinder position="0 .31 0" radius=".06" height=".55" color="#79583f"></a-cylinder>
+    <a-cylinder position="0 .06 0" radius=".27" height=".08" color="#79583f"></a-cylinder>
+  </a-entity>
+
+  <!-- Table lamp -->
+  <a-entity id="tableLamp" position="1.55 .72 -3.65">
+    <a-cylinder position="0 .08 0" radius=".13" height=".08" color="#b77c58"></a-cylinder>
+    <a-cylinder position="0 .28 0" radius=".035" height=".34" color="#9a795c"></a-cylinder>
+    <a-cone position="0 .52 0" radius-bottom=".22" radius-top=".12" height=".28" color="#f4dfb8"></a-cone>
+    <a-light id="lampLight" type="point" position="0 .52 0" color="#ffdda2" intensity=".65" distance="3"></a-light>
+  </a-entity>
+
+  <!-- Plant -->
+  <a-entity position="2.35 0 -.65">
+    <a-cylinder position="0 .25 0" radius=".24" height=".48" color="#b87555"></a-cylinder>
+    <a-cylinder position="0 .51 0" radius=".26" height=".05" color="#d0926d"></a-cylinder>
+    <a-cylinder position="0 .95 0" radius=".035" height=".9" color="#647f59"></a-cylinder>
+    <a-sphere position="-.2 1.0 0" radius=".28" scale=".65 1.2 .6" color="#829b70"></a-sphere>
+    <a-sphere position=".2 1.12 0" radius=".28" scale=".65 1.2 .6" color="#6e8c60"></a-sphere>
+    <a-sphere position="0 1.35 0" radius=".28" scale=".65 1.2 .6" color="#9aad7d"></a-sphere>
+  </a-entity>
+
+  <!-- Ceiling pendant -->
+  <a-cylinder position="0 2.85 -1.5" radius=".025" height=".45" color="#8a765f"></a-cylinder>
+  <a-sphere position="0 2.58 -1.5" radius=".25" scale="1 .55 1" color="#f3dfb8"
+            material="emissive:#f3dfb8; emissiveIntensity:.18"></a-sphere>
+
+  <!-- Lighting -->
+  <a-light type="ambient" color="#fff4e4" intensity=".72"></a-light>
+  <a-light type="directional" color="#fff0d8" intensity=".62" position="-2 5 3"></a-light>
+  <a-camera id="view" position="0 1.6 0.35"
+    look-controls="magicWindowTrackingEnabled:false" wasd-controls="acceleration:18"></a-camera>
 </a-scene>
+
 <script>
-let mainOn=true,lampOn=true,isNight=false;
-function light(){mainOn=!mainOn;document.querySelector('#ambient').setAttribute('light','intensity',mainOn?(isNight?.18:.72):.12);document.querySelector('#main').setAttribute('light','intensity',mainOn&&!isNight?.85:.08);statusText();}
-function lamp(){lampOn=!lampOn;document.querySelector('#lampLight').setAttribute('light','intensity',lampOn?(isNight?1.1:.35):0);statusText();}
-function day(){isNight=!isNight;document.querySelector('a-sky').setAttribute('color',isNight?'#17243b':'#a9d7ee');document.querySelector('#ambient').setAttribute('light','intensity',isNight?.18:(mainOn?.72:.12));document.querySelector('#main').setAttribute('light','intensity',isNight?.08:(mainOn?.85:.08));document.querySelector('#lampLight').setAttribute('light','intensity',lampOn?(isNight?1.1:.35):0);statusText();}
-function statusText(){document.querySelector('#status').textContent=(isNight?'Night':'Daylight')+' · Main light '+(mainOn?'ON':'DIMMED')+' · Lamp '+(lampOn?'ON':'OFF');}
+const chair=document.querySelector('#chair');
+const wallEntity=document.querySelector('#backWall');
+let wholeRoomAlt = false;
+function setHeadboard(c){
+  document.querySelector('#headboard').setAttribute('color',c);
+  statusEl.textContent='Headboard colour updated';
+}
+function changeWholeRoom(){
+  wholeRoomAlt = !wholeRoomAlt;
+  const theme = wholeRoomAlt ? {
+    wall:'#A8BBA2', side:'#D8E2D5', floor:'#B99A79',
+    ceiling:'#E9E2D5', headboard:'#8EA2B3', bed:'#80634F',
+    throw:'#D8BF7B', rug:'#D8D0C0', rugInner:'#A8BBA2',
+    table:'#8EA2B3', chair:'#286C91', light:'#DCE8EF'
+  } : {
+    wall:'#E8DCC8', side:'#CBD8D1', floor:'#C9AD8D',
+    ceiling:'#F3EEE5', headboard:'#A8BBA2', bed:'#8F6A4E',
+    throw:'#C18B69', rug:'#E9DFCF', rugInner:'#D4C5AE',
+    table:'#A87952', chair:'#B94436', light:'#FFF4E4'
+  };
+  wallEntity.setAttribute('color',theme.wall);
+  document.querySelector('#leftWall').setAttribute('color',theme.side);
+  document.querySelector('#rightWall').setAttribute('color',theme.side);
+  document.querySelector('#roomFloor').setAttribute('color',theme.floor);
+  document.querySelector('#ceiling').setAttribute('color',theme.ceiling);
+  document.querySelector('#headboard').setAttribute('color',theme.headboard);
+  document.querySelector('#bedBase').setAttribute('color',theme.bed);
+  document.querySelector('#bedThrow').setAttribute('color',theme.throw);
+  document.querySelector('#rug').setAttribute('color',theme.rug);
+  document.querySelector('#rugInner').setAttribute('color',theme.rugInner);
+  document.querySelector('#tableTop').setAttribute('color',theme.table);
+  setChair(theme.chair);
+  statusEl.textContent = wholeRoomAlt ? 'Whole room theme B · Sage + Blue' : 'Whole room theme A · Beige + Terracotta';
+}
+const lamp=document.querySelector('#lampLight');
+const statusEl=document.querySelector('#status');
+function setChair(c){
+  document.querySelectorAll('.chairColor').forEach(e=>e.setAttribute('color',c));
+  statusEl.textContent='Chair colour updated';
+}
+function setWall(c){
+  wallEntity.setAttribute('color',c);
+  statusEl.textContent=(c==='#E8DCC8'?'Beige':'Sage green')+' wall selected';
+}
+function setLayout(which){
+  if(which==='A'){
+    chair.setAttribute('position','-1.35 0 -1.15');
+    chair.setAttribute('rotation','0 18 0');
+    document.querySelector('#sideTable').setAttribute('position','1.55 0 -3.65');
+    statusEl.textContent='Layout A · chair beside the bed';
+  } else {
+    chair.setAttribute('position','1.55 0 -1.1');
+    chair.setAttribute('rotation','0 -18 0');
+    document.querySelector('#sideTable').setAttribute('position','-1.55 0 -3.65');
+    statusEl.textContent='Layout B · chair on the opposite side';
+  }
+}
+function toggleLamp(){
+  const current=Number(lamp.getAttribute('intensity'));
+  lamp.setAttribute('intensity',current>0?0:.65);
+  statusEl.textContent=current>0?'Bedside lamp off':'Bedside lamp on';
+}
+function resetRoom(){
+  wholeRoomAlt=false;
+  setChair('#B94436');setWall('#E8DCC8');setHeadboard('#A8BBA2');setLayout('A');
+  lamp.setAttribute('intensity',.65);
+  statusEl.textContent='Reset · Alternative A: Red chair + Beige wall';
+}
+const scene=document.querySelector('a-scene'), view=document.querySelector('#view');
+const enter=document.querySelector('#enter'), exit=document.querySelector('#exit'), recenter=document.querySelector('#recenter');
+let active=false,saved=null,raw=null,reference=null,originalRender=null,stereo=null,oldViewport=null;
+const THREE=AFRAME.THREE;
+const euler=new THREE.Euler(), q=new THREE.Quaternion(), zAxis=new THREE.Vector3(0,0,1);
+const fix=new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5));
+function onOrientation(e){
+  if(e.alpha==null||e.beta==null||e.gamma==null)return;
+  const angle=screen.orientation?.angle ?? window.orientation ?? 0;
+  euler.set(THREE.MathUtils.degToRad(e.beta),THREE.MathUtils.degToRad(e.alpha),
+    -THREE.MathUtils.degToRad(e.gamma),'YXZ');
+  raw=new THREE.Quaternion().setFromEuler(euler).multiply(fix)
+    .multiply(q.setFromAxisAngle(zAxis,-THREE.MathUtils.degToRad(angle)));
+  if(!reference){reference=raw.clone();statusEl.textContent='Phone orientation tracking active';}
+  view.object3D.quaternion.copy(saved.rotation).multiply(reference.clone().invert().multiply(raw));
+}
+scene.addEventListener('loaded',()=>{
+  const renderer=scene.renderer;
+  stereo=new THREE.StereoCamera();stereo.eyeSep=.064;stereo.aspect=.5;
+  originalRender=renderer.render.bind(renderer);
+  const size=new THREE.Vector2();
+  renderer.render=function(world,camera){
+    if(!active||camera!==scene.camera)return originalRender(world,camera);
+    camera.updateMatrixWorld(true);stereo.update(camera);renderer.getSize(size);
+    const half=Math.floor(size.x/2),h=size.y;
+    renderer.setScissorTest(true);
+    renderer.setViewport(0,0,half,h);renderer.setScissor(0,0,half,h);originalRender(world,stereo.cameraL);
+    renderer.setViewport(half,0,size.x-half,h);renderer.setScissor(half,0,size.x-half,h);originalRender(world,stereo.cameraR);
+    renderer.setScissorTest(false);renderer.setViewport(0,0,size.x,h);
+  };
+});
+enter.onclick=async()=>{
+  if(!window.isSecureContext){statusEl.textContent='Open the published HTTPS link to use phone sensors';return;}
+  if(!window.DeviceOrientationEvent){statusEl.textContent='Device orientation is not available on this device';return;}
+  try{
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      const permission=await DeviceOrientationEvent.requestPermission();
+      if(permission!=='granted'){statusEl.textContent='Motion permission was not granted';return;}
+    }
+  }catch(err){statusEl.textContent='Could not request motion permission';return;}
+  saved={rotation:view.object3D.quaternion.clone()};reference=null;raw=null;
+  view.setAttribute('look-controls','enabled',false);view.setAttribute('wasd-controls','enabled',false);
+  active=true;document.querySelector('#designControls').hidden=true;
+  enter.hidden=true;exit.hidden=false;recenter.hidden=false;
+  statusEl.textContent='VR split view active · hold phone horizontally';
+  window.addEventListener('deviceorientation',onOrientation);
+};
+recenter.onclick=()=>{if(raw){reference=raw.clone();statusEl.textContent='View recentered';}};
+exit.onclick=()=>{
+  active=false;window.removeEventListener('deviceorientation',onOrientation);
+  if(saved)view.object3D.quaternion.copy(saved.rotation);
+  view.setAttribute('look-controls','enabled',true);view.setAttribute('wasd-controls','enabled',true);
+  document.querySelector('#designControls').hidden=false;
+  enter.hidden=false;exit.hidden=true;recenter.hidden=true;
+  statusEl.textContent='Normal view restored';
+};
 </script>
-</a-scene>
-</body></html>
+</body>
+</html>
